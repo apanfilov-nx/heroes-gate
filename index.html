@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Heroes' Gate</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Heroes' Gate">
+<meta name="theme-color" content="#05070a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css?v=183af517">
+</head>
+<body>
+<div id="stage"><canvas id="canvas"></canvas><div id="ui"></div></div>
+<script>window.HW_ROOT = ""; window.HW_GAME = "td";</script>
+<script src="lib/spine-webgl.min.js"></script>
+<script type="module" src="app.js?v=183af517"></script>
+<div style="position:fixed;left:6px;bottom:3px;font:10px monospace;color:rgba(255,255,255,.45);z-index:99;pointer-events:none">build 12-08 07:17 183af517</div>
+<script>(function () { var el = document.documentElement, go = el.requestFullscreen || el.webkitRequestFullscreen; if (!go || !("ontouchstart" in window) || navigator.standalone) return; addEventListener("pointerup", function once() { removeEventListener("pointerup", once); try { var p = go.call(el); if (p && p.then) p.then(function () { if ("any" !== "any" && screen.orientation && screen.orientation.lock) screen.orientation.lock("any").catch(function () {}); }).catch(function () {}); } catch (e) {} }); })();</script>
+</body>
+</html>

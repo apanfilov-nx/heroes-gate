@@ -1,0 +1,39 @@
+{
+ "slug": "td",
+ "publish": {
+  "dir": "C:/repositories/heroes-gate-pages",
+  "repo": "apanfilov-nx/heroes-gate",
+  "url": "https://apanfilov-nx.github.io/heroes-gate/"
+ },
+ "heroes": {
+  "orc_boss": {
+   "keep": [
+    "IDLE",
+    "ATTACK",
+    "DEATH",
+    "WALK"
+   ],
+   "extra": [
+    "anim/orc_boss/anim_walk.json"
+   ]
+  }
+ },
+ "ship": [
+  "galahad",
+  "galahad_thunder",
+  "thea",
+  "markus",
+  "eva",
+  "eva_unusual",
+  "eva_unusual_super",
+  "artemis",
+  "artemis_japan",
+  "artemis_japan_super",
+  "ork_melee",
+  "ork_archer",
+  "hell_knight",
+  "undead_leech",
+  "demon_tank",
+  "archdemon"
+ ]
+}

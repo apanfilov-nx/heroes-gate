@@ -1,0 +1,1 @@
+{"skel":"hero.skel","atlas":"hero.atlas","skin":"default","scale":1,"hide":[],"skins":["default"],"animations":[{"name":"ATTACK","duration":1.33},{"name":"DEATH","duration":1.83},{"name":"HIT","duration":0.83},{"name":"IDLE","duration":5},{"name":"RUN","duration":1.67},{"name":"WIN","duration":2}],"events":[],"size":{"w":458,"h":750},"kb":488,"spine":"4.1.20","pack":"hero.hwsk"}
