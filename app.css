@@ -70,94 +70,115 @@ html, body { margin: 0; height: 100%; background: #05070a; overflow: hidden; -we
 .hwui-num { font-family: var(--num-font, "Lilita One"), "Kanit", sans-serif; font-weight: 400; color: #fff; letter-spacing: .5px;
   -webkit-text-stroke: 5px #1b1230; paint-order: stroke fill; text-shadow: 0 3px 0 rgba(0,0,0,.45); }
 
-/* Heroes' Gate v4 (battler): HUD in virtual pixels of the 1280 x 720 box, on top of engine/ui.css. */
+/* Heroes' Gate v2: battle HUD on top of the engine UI kit (engine/ui.css). Virtual pixels of the 720 x 1280 box. */
+.td-wave { position: absolute; left: 0; width: 720px; text-align: center; color: #fff3c4; font-size: 44px; font-weight: 700;
+  text-shadow: 0 3px 0 #3a2208, 0 0 12px rgba(0, 0, 0, .6); }
+.td-wave span { font-size: 30px; opacity: .8; margin-left: 4px; }
+.td-pause { width: 64px; justify-content: center; }
 
-/* top: waves, timer, relics */
-.bt-waves { position: absolute; left: 0; width: 1280px; display: flex; justify-content: center; align-items: center; gap: 0; }
-.bt-waves .line { width: 46px; height: 4px; background: #4a3a2a; }
-.bt-waves .line.on { background: #e8b84a; }
-.bt-waves .d { width: 34px; height: 34px; transform: rotate(45deg); background: #2a2430; border: 3px solid #6a5a48; box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
-  display: flex; align-items: center; justify-content: center; }
-.bt-waves .d span { transform: rotate(-45deg); font-size: 18px; line-height: 1; color: #c8b8a0; font-weight: 800; }
-.bt-waves .d.done { background: #8a5a14; border-color: #ffd36a; }
-.bt-waves .d.now { background: #c0392b; border-color: #ffd36a; box-shadow: 0 0 14px #ff9a3a; }
-.bt-waves .d.boss { width: 44px; height: 44px; }
-.bt-waves .d.boss span { font-size: 24px; }
-.bt-timer { position: absolute; right: 120px; color: #fff; font-size: 40px; font-weight: 800; text-shadow: 0 3px 0 #1a1208, 0 0 10px rgba(0, 0, 0, .7); }
-.bt-relics { position: absolute; left: 20px; display: flex; gap: 8px; }
-.bt-relic { width: 54px; height: 54px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; align-items: center; justify-content: center;
-  font-size: 28px; background: var(--kind, #3a6ad0); }
-.bt-relic.appear { animation: bt-pop .5s ease-out; }
-@keyframes bt-pop { 0% { transform: scale(0.2); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
 
-/* left: the upgrade chest and its orb bar */
-.bt-chest { position: absolute; left: 22px; width: 96px; display: flex; flex-direction: column; align-items: center; }
-.bt-chest img { width: 96px; height: 80px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .6)); }
-.bt-chest .bar { position: relative; width: 28px; height: 250px; margin-top: 6px; border-radius: 14px; background: #10141e; border: 3px solid #3a4a64; overflow: hidden; }
-.bt-chest .bar div { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#bff3ff, #3ab4e8); transition: height .15s; }
-.bt-chest .tap { position: absolute; top: -34px; color: #fff; font-size: 26px; font-weight: 800; text-shadow: 0 2px 0 #000; display: none; }
-.bt-chest.ready img { animation: bt-shake .9s infinite; filter: drop-shadow(0 0 16px #ffd84a); }
-.bt-chest.ready .tap { display: block; }
-.bt-chest.ready .bar div { background: linear-gradient(#ffe9a0, #f0a81c); }
-.bt-chest.bump .bar { animation: bt-bump .25s ease-out; }
-@keyframes bt-shake { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-8deg) scale(1.08); } 20% { transform: rotate(8deg) scale(1.08); } 30% { transform: rotate(0); } }
-@keyframes bt-bump { 50% { transform: scaleX(1.25); } }
+/* bottom HUD after Rush Royale (person's screenshot, 07.12): mana bar, summon button with its price, five cards */
+.td-manabar { position: absolute; width: 200px; height: 48px; border-radius: 24px; background: rgba(20, 30, 50, .82);
+  border: 3px solid #2b4a7a; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 8px; padding-left: 6px; }
+.td-manabar i { font-style: normal; font-size: 34px; }
+.td-summon { position: absolute; left: 270px; width: 180px; height: 84px; border-radius: 22px; text-align: center; cursor: pointer;
+  background: linear-gradient(#ffd45a, #f09a1c); border: 4px solid #fff2b0; box-shadow: 0 6px 0 #8a4a08, 0 8px 18px rgba(0, 0, 0, .5);
+  color: #4a2400; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.td-summon .ic { font-size: 46px; line-height: 1; }
+.td-summon .c { font-size: 30px; }
 
-/* bottom: portraits with health and energy, Auto */
-.bt-squad { position: absolute; left: 0; width: 1280px; display: flex; justify-content: center; gap: 16px; }
-.bt-hero { width: 104px; cursor: pointer; }
-.bt-hero .pic { position: relative; width: 104px; height: 104px; border-radius: 10px; overflow: hidden; border: 3px solid #a8b4c8; background: #1a2030;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, .6); }
-.bt-hero .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bt-hero .hp, .bt-hero .en { height: 9px; margin-top: 4px; border-radius: 4px; background: #10141e; border: 2px solid #1a1a1a; overflow: hidden; }
-.bt-hero .hp div { height: 100%; background: linear-gradient(#7af06a, #2aa02a); }
-.bt-hero .en div { height: 100%; background: linear-gradient(#fff38a, #e8b818); }
-.bt-hero.ready .pic { border-color: #ffe14a; animation: bt-glow .7s infinite alternate; }
-.bt-hero.dead { filter: grayscale(1) brightness(.5); cursor: default; }
-.bt-hero.appear { animation: bt-pop .5s ease-out; }
-@keyframes bt-glow { from { box-shadow: 0 0 6px #ffd84a; } to { box-shadow: 0 0 26px 6px #ffd84a; } }
-.bt-auto { position: absolute; right: 24px; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 30px; font-weight: 800; color: #d8f0c8; background: radial-gradient(#3a6a2a, #1e3a16); border: 4px solid #6a8a4a; cursor: pointer; text-shadow: 0 2px 0 #000; }
-.bt-auto.on { color: #fff; background: radial-gradient(#6ad04a, #2a8a1a); border-color: #d8ff9a; box-shadow: 0 0 18px #9aff6a; }
+.td-deck { position: absolute; left: 22px; width: 676px; display: flex; justify-content: center; gap: 24px;   /* cards appear one by one (07.12) */ }
+.td-card { position: relative; width: 116px; height: 128px; border-radius: 14px; overflow: hidden;
+  background: #2a2030; border: 3px solid #e8c46a; box-shadow: 0 5px 0 #3a2208, 0 6px 14px rgba(0, 0, 0, .5); }
+.td-card img { width: 100%; height: 88px; object-fit: cover; display: block; }
+.td-card .lv { position: absolute; left: 4px; top: 4px; padding: 0 6px; border-radius: 8px; background: rgba(0, 0, 0, .65);
+  color: #fff; font-size: 17px; font-weight: 700; }
+.td-card .up { height: 40px; line-height: 40px; text-align: center; background: #4a3a58; color: #d8c8ff; font-size: 22px; font-weight: 700; }
+.td-card .up.ready { background: linear-gradient(#6ee06a, #2a9a2a); color: #fff; }
 
-/* banners: ult name ribbon, kill streak */
-.bt-ribbon { position: absolute; left: 340px; width: 600px; height: 54px; line-height: 54px; text-align: center; font-size: 32px; font-weight: 800; color: #4a2a10;
-  background: linear-gradient(90deg, transparent, #fff0d0 18%, #ffd8f0 50%, #fff0d0 82%, transparent); opacity: 0; transition: opacity .2s; }
-.bt-ribbon.on { opacity: 1; }
-.bt-streak { position: absolute; left: 0; height: 120px; width: 560px; display: flex; align-items: center; gap: 12px; padding-left: 20px; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255, 190, 40, .95), rgba(255, 120, 20, .6) 60%, transparent); transform: translateX(-600px); transition: transform .25s ease-out; }
-.bt-streak.on { transform: none; }
-.bt-streak img { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
-.bt-streak b { display: block; font-size: 44px; line-height: 1; color: #fff; text-shadow: 0 3px 0 #8a2a08; }
-.bt-streak span { display: block; font-size: 28px; color: #fff6d0; text-shadow: 0 2px 0 #8a2a08; }
-.bt-hint { position: absolute; left: 0; width: 1280px; text-align: center; font-size: 30px; font-weight: 800; color: #fff; text-shadow: 0 3px 0 #000, 0 0 10px #000; pointer-events: none; }
+/* band between the boards and the rival's top line */
+.td-strip { position: absolute; left: 0; width: 720px; height: 86px; background: linear-gradient(#1f4a54, #163a42);
+  border-top: 3px solid #0e2a30; border-bottom: 3px solid #0e2a30; color: #fff; }
+.td-strip .w { position: absolute; left: 22px; top: 6px; font-size: 26px; font-weight: 800; }
+.td-strip .w span { font-size: 18px; opacity: .8; }
+.td-strip .clock { position: absolute; left: 0; width: 720px; top: 22px; text-align: center; font-size: 30px; font-weight: 800; }
+.td-hearts { position: absolute; display: flex; gap: 2px; font-size: 30px; line-height: 1; }
+.td-hearts i { font-style: normal; color: #ff3b4a; text-shadow: 0 2px 0 #5a0d06; }
+.td-hearts i.off { color: #3a3a46; text-shadow: none; }
+.td-hearts.small { font-size: 24px; }
+.td-hearts.bump { animation: td-bump .3s ease-out; }
+@keyframes td-bump { 50% { transform: scale(1.2); } }
+.td-rival-top { position: absolute; left: 0; width: 720px; height: 70px; }
+.td-rival-top .cards { position: absolute; left: 150px; display: flex; gap: 8px; }
+.td-rival-top .cards img { width: 58px; height: 58px; border-radius: 10px; border: 3px solid #e8c46a; object-fit: cover; }
+.td-rival-top .name { position: absolute; right: 22px; top: 8px; padding: 6px 16px; border-radius: 22px; background: rgba(40, 20, 30, .8);
+  border: 3px solid #c25a5a; color: #ffd6d6; font-size: 24px; font-weight: 700; }
+.td-summon.off { filter: grayscale(.7) brightness(.8); animation: none; }
+.td-card.hit { cursor: default; }
+.td-card .up { cursor: pointer; }
+.td-hint { position: absolute; left: 0; width: 720px; text-align: center; color: #fff; font-size: 32px; font-weight: 700;
+  text-shadow: 0 3px 0 #000, 0 0 10px rgba(0, 0, 0, .8); pointer-events: none; animation: td-bob 1s ease-in-out infinite alternate; }
+@keyframes td-bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.td-end { font-size: 34px; text-align: center; line-height: 1.6; color: #ffd84a; }
 
-/* overlays: call a hero, upgrade chest, the end of the battle */
-.bt-overlay { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 22, .84); }
-.bt-overlay .title { position: absolute; left: 0; width: 1280px; top: 14px; height: 60px; line-height: 60px; text-align: center; font-size: 40px; font-weight: 800; color: #fff3d8;
-  border-bottom: 2px solid #b8923a; }
-.bt-overlay .chestpic { position: absolute; left: 560px; top: 70px; width: 160px; }
-.bt-cards { position: absolute; left: 0; width: 1280px; display: flex; justify-content: center; gap: 40px; }
-.bt-card { width: 270px; height: 440px; position: relative; border-radius: 24px; text-align: center; color: #fff;
-  background: linear-gradient(#2a3aa0, #1a5ad0 70%, #3ad8ff); border: 3px solid #7ac8ff; box-shadow: 0 0 22px rgba(80, 180, 255, .7); }
-.bt-card img.pic { width: 190px; height: 190px; object-fit: cover; border-radius: 16px; margin-top: 18px; border: 3px solid #a8d8ff; }
-.bt-card .icon { width: 110px; height: 110px; margin: 30px auto 6px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  display: flex; align-items: center; justify-content: center; font-size: 60px; background: var(--kind, #3a6ad0); }
-.bt-card .name { font-size: 30px; font-weight: 800; margin-top: 6px; text-shadow: 0 2px 0 #0a1440; }
-.bt-card .role { display: inline-block; margin-top: 2px; padding: 0 14px; border-radius: 8px; font-size: 20px; font-weight: 700; background: #c87a1a; }
-.bt-card .text { margin: 10px 16px 0; padding: 8px 10px; border-radius: 10px; background: rgba(10, 20, 60, .65); font-size: 18px; line-height: 1.25; }
-.bt-card .btn { position: absolute; left: 40px; right: 40px; bottom: -30px; height: 62px; line-height: 58px; border-radius: 14px; font-size: 28px; font-weight: 800; cursor: pointer;
-  color: #fff; background: linear-gradient(#8ae04a, #3a9a1a); border: 3px solid #d8ffa0; box-shadow: 0 5px 0 #1e5a0a; text-shadow: 0 2px 0 #1e5a0a; }
-.bt-card.appear { animation: bt-deal .4s ease-out backwards; }
-@keyframes bt-deal { from { transform: translateY(60px) scale(.8); opacity: 0; } }
-.bt-end { position: absolute; left: 0; width: 1280px; top: 90px; text-align: center; color: #fff; }
-.bt-end .relics { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; min-height: 40px; }
-.bt-end .relics > div { width: 150px; padding: 8px 0; border-radius: 10px; background: #1e2236; font-size: 16px; }
-.bt-end .relics > div i { display: block; font-style: normal; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
-.bt-end .relics .bt-relic { margin: 6px auto; }
-.bt-end .waves { font-size: 22px; line-height: 1.4; }
-.bt-end .waves .hard { color: #ff8a6a; }
-.bt-end .dmg { margin-top: 12px; font-size: 20px; opacity: .9; }
-.bt-end .btns { margin-top: 26px; display: flex; justify-content: center; gap: 24px; }
-.bt-end .btns div { width: 300px; height: 70px; line-height: 70px; font-size: 30px; font-weight: 800; cursor: pointer; border-radius: 10px; background: #5a6a8a; }
-.bt-end .btns div.green { background: #3aa04a; }
+
+/* v3 preview: gate health, hero power numbers (as in the creative), boss skull number, chest button */
+.td-gatehp { position: absolute; left: 160px; width: 400px; height: 44px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 26px; font-weight: 800; }
+.td-gatehp i { font-style: normal; font-size: 34px; }
+.td-gatehp .bar { flex: 1; height: 22px; border-radius: 11px; background: rgba(0, 0, 0, .55); border: 2px solid #3a2208; overflow: hidden; }
+.td-gatehp .bar div { height: 100%; background: linear-gradient(#7fe07a, #2a9a2a); }
+.td-power { position: absolute; width: 80px; text-align: center; color: #5ab8ff; font-size: 26px; font-weight: 800;
+  text-shadow: 0 2px 0 #0a2a50, 0 0 6px rgba(0, 0, 0, .7); pointer-events: none; }
+.td-bosshp { position: absolute; width: 140px; text-align: center; color: #fff; font-size: 30px; font-weight: 800;
+  text-shadow: 0 2px 0 #5a0d06, 0 0 6px rgba(0, 0, 0, .8); pointer-events: none; }
+.td-chestbtn { position: absolute; left: 520px; width: 176px; height: 84px; border-radius: 22px; cursor: pointer;
+  background: linear-gradient(#b88cff, #7a3ad8); border: 4px solid #f0e0ff; box-shadow: 0 6px 0 #3a1a6a, 0 8px 18px rgba(0, 0, 0, .5);
+  color: #fff; font-weight: 800; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 14px 8px 0; }
+.td-chestbtn img { position: absolute; left: 10px; top: 4px; width: 78px; height: 78px; object-fit: contain; }
+.td-chestbtn .c { font-size: 26px; }
+
+/* v3: the chest's three cards */
+.td-pick { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; background: rgba(0, 0, 0, .55); }
+.td-pick .title { position: absolute; top: 330px; width: 720px; text-align: center; color: #fff3c4; font-size: 46px; font-weight: 800; text-shadow: 0 3px 0 #3a2208; }
+.td-pick .cards { position: absolute; top: 420px; left: 30px; width: 660px; display: flex; justify-content: space-between; }
+.td-pickcard { width: 200px; height: 300px; border-radius: 20px; text-align: center; cursor: pointer; overflow: hidden;
+  background: linear-gradient(#3a6ad8, #1e3a8a); border: 5px solid #cfe0ff; box-shadow: 0 0 24px rgba(120, 180, 255, .8); color: #fff;
+  animation: td-cardin .35s ease-out both; }
+.td-pickcard.star { background: linear-gradient(#b46ad8, #5a1e8a); border-color: #f0d0ff; box-shadow: 0 0 28px rgba(220, 120, 255, .9); }
+.td-pickcard.power { background: linear-gradient(#4ab85a, #1e6a2a); border-color: #d0ffd8; box-shadow: 0 0 24px rgba(120, 255, 140, .8); }
+.td-pickcard img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.td-pickcard b { display: block; margin-top: 8px; font-size: 24px; }
+.td-pickcard span { display: block; font-size: 20px; opacity: .85; }
+@keyframes td-cardin { from { transform: scale(.4) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.td-chestbtn.off { filter: grayscale(.7) brightness(.8); }
+
+/* chest-only heroes (person, 07.12): the chest is the main button, the deck is portraits only */
+.td-chestbtn.big { left: 250px; width: 220px; height: 96px; align-items: center; justify-content: flex-end; padding: 0 18px 0 0; }
+.td-chestbtn.big img { left: 8px; top: 2px; width: 92px; height: 92px; }
+.td-chestbtn.big .c { font-size: 32px; }
+.td-card.short { height: 108px; }
+.td-card.short img { height: 104px; }
+/* person, 07.12: a deck card appears once the player has that hero */
+.td-card.appear { animation: td-cardin .35s ease-out both; }
+
+/* orbs instead of mana drops, as in the towerdefense ads (07.12) */
+.td-orb { display: inline-block; width: 30px; height: 30px; border-radius: 50%; vertical-align: middle;
+  background: radial-gradient(circle at 40% 38%, #fff 0 18%, #bdf2ff 30%, #4fc8ff 62%, rgba(40, 150, 255, 0) 72%);
+  box-shadow: 0 0 14px 4px rgba(90, 200, 255, .65); }
+.td-orb.small { width: 22px; height: 22px; margin-right: 6px; box-shadow: 0 0 10px 3px rgba(90, 200, 255, .55); }
+.td-manabar i.td-orb { font-size: 0; }
+.td-manabar.bump { animation: td-bump .18s ease-out; }
+@keyframes td-bump { 50% { transform: scale(1.12); } }
+/* a melee hero behind another hero of his lane */
+.td-blocked { position: absolute; width: 120px; text-align: center; font-size: 20px; font-weight: 800; color: #ffd0c8;
+  background: rgba(150, 30, 20, .85); border-radius: 12px; padding: 2px 0; pointer-events: none; }
+
+/* level switcher, top-left (person, 07.12: every level in one build) */
+.td-levels { position: absolute; left: 14px; display: flex; gap: 8px; }
+.td-lvbtn { width: 52px; height: 52px; border-radius: 14px; background: rgba(20, 30, 50, .78); color: #cfe0ff; font-size: 26px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, .18); cursor: pointer; }
+.td-lvbtn.on { background: linear-gradient(#ffd75a, #e09a1a); color: #3a2400; border-color: #fff3b0; }
+
+/* a refused tap while placing a hero (07.12) */
+.td-hint.shake { animation: td-shake .3s; }
+@keyframes td-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
