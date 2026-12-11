@@ -20,20 +20,16 @@
  },
  "ship": [
   "galahad",
-  "galahad_thunder",
   "thea",
   "markus",
   "eva",
-  "eva_unusual",
-  "eva_unusual_super",
   "artemis",
-  "artemis_japan",
-  "artemis_japan_super",
+  "peach",
+  "yasmine",
   "ork_melee",
   "ork_archer",
   "hell_knight",
   "undead_leech",
-  "demon_tank",
-  "archdemon"
+  "demon_tank"
  ]
 }
